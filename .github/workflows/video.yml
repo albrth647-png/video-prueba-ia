@@ -1,0 +1,27 @@
+name: video-prueba
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Descargar Piper (voz gratis, CPU)
+        run: |
+          mkdir -p piper voz
+          curl -L -o piper.tar.gz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
+          tar xzf piper.tar.gz -C piper --strip-components=1
+          curl -L -o voz/es_ES-davefx-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx
+          curl -L -o voz/es_ES-davefx-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json
+          ls -lh piper/piper voz/
+      - name: Generar video
+        run: python3 make_video.py
+      - name: Subir video resultante
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-prueba
+          path: salida/
+          retention-days: 7
