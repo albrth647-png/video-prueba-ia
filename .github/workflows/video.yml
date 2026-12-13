@@ -14,8 +14,8 @@ jobs:
           mkdir -p piper voz
           curl -L -o piper.tar.gz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
           tar xzf piper.tar.gz -C piper --strip-components=1
-          curl -L -o voz/es_ES-davefx-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx
-          curl -L -o voz/es_ES-davefx-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx.json
+          curl -L -o voz/es_ES-carlfm-x_low.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx
+          curl -L -o voz/es_ES-carlfm-x_low.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx.json
           ls -lh piper/piper voz/
       - name: Generar video
         run: python3 make_video.py
