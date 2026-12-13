@@ -16,7 +16,7 @@ def run(cmd, inp=None):
 
 # 1) Voz con Piper (CPU, gratis, sin GPU)
 wav = OUT / "voz.wav"
-run(["./piper/piper", "--model", "voz/es_ES-carlfm-x_low.onnx",
+run(["./piper/piper", "--model", "voz/es_ES-davefx-medium.onnx",
      "--output_file", str(wav)], inp=TEXTO_VOZ)
 
 # 2) Duracion de la voz
